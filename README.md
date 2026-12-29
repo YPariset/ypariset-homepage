@@ -25,6 +25,8 @@ Tout passe par `lib/live.ts`. La page et `/api/live` se régénèrent au plus to
 | Pokezoo et WatchAnything en ligne | requête directe    | 5 min  |
 | Dépôts publics, contributions     | GitHub, sans jeton | 1 h    |
 
+Météo : Open-Meteo.com (CC BY 4.0), créditée par le lien sur la température de l’accueil.
+
 Une source en panne renvoie `null` : le bloc concerné affiche un message ou disparaît.
 
 ## Modifier

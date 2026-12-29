@@ -6,13 +6,14 @@ export const EMAIL = 'ypariset@proton.me'
 export const GITHUB = 'https://github.com/YPariset'
 /** Toujours l'avatar actuel du compte GitHub. */
 export const AVATAR = 'https://avatars.githubusercontent.com/u/73472880?v=4'
-/** Fichier servi par /cv : le QR code reste valable si cette adresse change. */
+/** Fichier servi par /cv : le QR code reste valable si cette adresse change. */
 export const CV_SOURCE = 'https://docs.ypariset.fr/CV-PARISET-YOANN.pdf'
 
 const fr = {
   title: 'Yoann Pariset, développeur full-stack',
   description:
-    'Sites, applis et mondes en 3D fabriqués par Yoann Pariset : Pokezoo, WatchAnything, Villa 3D. Un site qui vit à l’heure et à la météo de Paris.',
+    'Sites, applis et mondes en 3D fabriqués par Yoann Pariset : Pokezoo, WatchAnything, Villa 3D. Un site qui vit à l’heure et à la météo de Paris.',
+  language: 'Langue',
   skip: 'Aller au contenu',
   nav: {
     projects: 'Projets',
@@ -20,7 +21,6 @@ const fr = {
     path: 'Parcours',
     contact: 'Contact'
   },
-  other: 'English',
   hero: {
     lead: 'Développeur full-stack chez CNP Assurances. Pour le plaisir, je fabrique des sites, des applis et des petits mondes en 3D.',
     hint: 'Trois projets perso habitent cette île. Fais-la tourner, ou choisis-en un.',
@@ -37,15 +37,14 @@ const fr = {
   offline: 'Injoignable pour l’instant',
   pokezoo: {
     title: 'Pokezoo',
-    text: 'Un Pokédex que l’on range comme un zoo : par type, génération, couleur ou stade d’évolution. La recherche s’ouvre au clavier en quatre langues, et tous les sets du jeu de cartes sont à feuilleter.',
+    text: 'Un Pokédex que l’on range comme un zoo : par type, génération, couleur ou stade d’évolution. La recherche s’ouvre au clavier en quatre langues, et tous les sets du jeu de cartes sont à feuilleter.',
     today: 'Le Pokémon du jour',
     species: 'espèces au Pokédex',
     sets: 'sets de cartes',
     open: 'Ouvrir Pokezoo',
     see: 'Voir la fiche de',
     missing:
-      'Le Pokémon du jour se cache. Il reviendra à la prochaine mise à jour.',
-    stack: 'Next.js, React 19, Chakra UI, TCGdex'
+      'Le Pokémon du jour se cache. Il reviendra à la prochaine mise à jour.'
   },
   watch: {
     title: 'WatchAnything',
@@ -60,13 +59,11 @@ const fr = {
     fired: 'L’alerte partirait maintenant.',
     waiting: 'Rien à signaler, il continue de veiller.',
     note: 'Démonstration sur cette page, aucun e-mail n’est envoyé.',
-    missing:
-      'La mesure est indisponible, la démonstration reviendra avec elle.',
-    stack: 'Java 25, Spring Boot 4, React 19, PostgreSQL 18'
+    missing: 'La mesure est indisponible, la démonstration reviendra avec elle.'
   },
   villa: {
     title: 'Villa 3D',
-    text: 'Visiter un appartement avant qu’il existe : déplacer les meubles, changer les finitions, vérifier les mesures, depuis un téléphone ou un ordinateur.',
+    text: 'Visiter un appartement avant qu’il existe : déplacer les meubles, changer les finitions, vérifier les mesures, depuis un téléphone ou un ordinateur.',
     privacy:
       'Le vrai logement reste privé. Cette chambre est inventée pour te laisser essayer.',
     access: 'Accès privé',
@@ -74,8 +71,7 @@ const fr = {
     colors: ['Sapin', 'Terre cuite', 'Nuit', 'Moutarde'],
     layout: 'Agencement',
     layouts: ['Centré', 'Bureau au mur', 'Bureau à la fenêtre'],
-    canvas: 'Chambre en 3D vue en coupe',
-    stack: 'WebGL, Blender, JavaScript sans framework'
+    canvas: 'Chambre en 3D vue en coupe'
   },
   activity: {
     title: 'Activité',
@@ -134,13 +130,11 @@ const fr = {
     qr: 'Ouvrir le CV en PDF'
   },
   contact: {
-    title: 'Un projet, une idée ?',
+    title: 'Un projet, une idée ?',
     text: 'Écris-moi, je lis tout.'
   },
   footer: {
-    updated: 'Données actualisées à',
-    sources:
-      'Sources : Open-Meteo, PokéAPI, TCGdex, GitHub. Pokémon est une marque de Nintendo, Creatures et GAME FREAK.'
+    updated: 'Données actualisées à'
   },
   notFound: ['Cette page a quitté l’île.', 'Retour à l’accueil']
 }
@@ -151,6 +145,7 @@ const en: Content = {
   title: 'Yoann Pariset, full-stack developer',
   description:
     'Websites, apps and 3D worlds made by Yoann Pariset: Pokezoo, WatchAnything, Villa 3D. A site that follows the time and weather in Paris.',
+  language: 'Language',
   skip: 'Skip to content',
   nav: {
     projects: 'Projects',
@@ -158,7 +153,6 @@ const en: Content = {
     path: 'Background',
     contact: 'Contact'
   },
-  other: 'Français',
   hero: {
     lead: 'Full-stack developer at CNP Assurances. For fun, I make websites, apps and small 3D worlds.',
     hint: 'Three side projects live on this island. Spin it, or pick one.',
@@ -182,8 +176,7 @@ const en: Content = {
     open: 'Open Pokezoo',
     see: 'See the page for',
     missing:
-      'The Pokémon of the day is hiding. It will be back with the next update.',
-    stack: 'Next.js, React 19, Chakra UI, TCGdex'
+      'The Pokémon of the day is hiding. It will be back with the next update.'
   },
   watch: {
     title: 'WatchAnything',
@@ -198,8 +191,7 @@ const en: Content = {
     fired: 'The alert would go out now.',
     waiting: 'Nothing to report, still watching.',
     note: 'Demo running on this page, no email is sent.',
-    missing: 'The reading is unavailable, the demo will return with it.',
-    stack: 'Java 25, Spring Boot 4, React 19, PostgreSQL 18'
+    missing: 'The reading is unavailable, the demo will return with it.'
   },
   villa: {
     title: 'Villa 3D',
@@ -211,8 +203,7 @@ const en: Content = {
     colors: ['Pine', 'Terracotta', 'Midnight', 'Mustard'],
     layout: 'Layout',
     layouts: ['Centred', 'Desk by the wall', 'Desk by the window'],
-    canvas: '3D cutaway of a bedroom',
-    stack: 'WebGL, Blender, framework-free JavaScript'
+    canvas: '3D cutaway of a bedroom'
   },
   activity: {
     title: 'Activity',
@@ -273,9 +264,7 @@ const en: Content = {
     text: 'Write to me, I read everything.'
   },
   footer: {
-    updated: 'Data refreshed at',
-    sources:
-      'Sources: Open-Meteo, PokéAPI, TCGdex, GitHub. Pokémon is a trademark of Nintendo, Creatures and GAME FREAK.'
+    updated: 'Data refreshed at'
   },
   notFound: ['This page has left the island.', 'Back to the homepage']
 }

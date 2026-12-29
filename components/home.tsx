@@ -12,6 +12,7 @@ import {
   type Lang
 } from '@/lib/content'
 import type { Live } from '@/lib/live'
+import { FlagEn, FlagFr, Stack } from './icons'
 import Resume from './resume'
 import { approxSun, clock, parisNow, phaseOf } from '@/lib/time'
 import type { createIsland, Spot } from '@/scenes/island'
@@ -99,13 +100,28 @@ export default function Home({ lang, t, initial }: Text & { initial: Live }) {
             />
           </svg>
         </a>
-        <a
-          className="lang"
-          href={lang === 'fr' ? '/en' : '/fr'}
-          hrefLang={lang === 'fr' ? 'en' : 'fr'}
-        >
-          {t.other}
-        </a>
+        <div className="lang" role="group" aria-label={t.language}>
+          <a
+            href="/fr"
+            hrefLang="fr"
+            lang="fr"
+            aria-label="Français"
+            title="Français"
+            aria-current={lang === 'fr' ? 'page' : undefined}
+          >
+            <FlagFr />
+          </a>
+          <a
+            href="/en"
+            hrefLang="en"
+            lang="en"
+            aria-label="English"
+            title="English"
+            aria-current={lang === 'en' ? 'page' : undefined}
+          >
+            <FlagEn />
+          </a>
+        </div>
       </header>
 
       <main id="haut">
@@ -131,9 +147,13 @@ export default function Home({ lang, t, initial }: Text & { initial: Live }) {
               {preview === null ? t.time.live : t.time.preview}{' '}
               <strong>{hour === null ? '--:--' : clock(hour)}</strong>
               <span className="weather">
-                {live.weather
-                  ? `${Math.round(live.weather.temp)} °C, ${weatherName(live.weather.code, lang)}`
-                  : t.time.noWeather}
+                {live.weather ? (
+                  <a href="https://open-meteo.com/" title="Open-Meteo">
+                    {`${Math.round(live.weather.temp)} °C, ${weatherName(live.weather.code, lang)}`}
+                  </a>
+                ) : (
+                  t.time.noWeather
+                )}
               </span>
             </p>
             <input
@@ -158,7 +178,7 @@ export default function Home({ lang, t, initial }: Text & { initial: Live }) {
 
         <div id="projets">
           <Pokezoo t={t} lang={lang} live={live} />
-          <Watch t={t} live={live} />
+          <Watch t={t} lang={lang} live={live} />
           <Villa t={t} night={phase === 'night' || phase === 'dusk'} />
         </div>
         <Activity t={t} lang={lang} live={live} />
@@ -178,7 +198,6 @@ export default function Home({ lang, t, initial }: Text & { initial: Live }) {
         <p>
           {t.footer.updated} <Refreshed at={live.generatedAt} />
         </p>
-        <p>{t.footer.sources}</p>
       </footer>
     </>
   )
@@ -275,7 +294,7 @@ function Pokezoo({ t, lang, live }: WithLive) {
       <div className="about">
         <h2>{t.pokezoo.title}</h2>
         <p>{t.pokezoo.text}</p>
-        <p className="stack">{t.pokezoo.stack}</p>
+        <Stack of={['Next.js', 'React', 'Chakra UI', 'TCGdex']} />
         <p className="actions">
           <a className="button" href="https://pokezoo.fr">
             {t.pokezoo.open}
@@ -333,7 +352,7 @@ function Pokezoo({ t, lang, live }: WithLive) {
   )
 }
 
-function Watch({ t, live }: { t: Content; live: Live }) {
+function Watch({ t, lang, live }: WithLive) {
   const temp = live.weather?.temp
   const [limit, setLimit] = useState<number | null>(null)
   const value = limit ?? Math.floor(temp ?? 0) - 3
@@ -359,10 +378,7 @@ function Watch({ t, live }: { t: Content; live: Live }) {
               />
             </label>
             <p className="reading">
-              {t.watch.now}{' '}
-              <strong>
-                {temp.toLocaleString(t.other === 'English' ? 'fr' : 'en')} °C
-              </strong>
+              {t.watch.now} <strong>{temp.toLocaleString(lang)} °C</strong>
             </p>
             <p className="verdict" role="status">
               <strong>{met ? t.watch.yes : t.watch.no}</strong>
@@ -375,7 +391,7 @@ function Watch({ t, live }: { t: Content; live: Live }) {
       <div className="about">
         <h2>{t.watch.title}</h2>
         <p>{t.watch.text}</p>
-        <p className="stack">{t.watch.stack}</p>
+        <Stack of={['Java', 'Spring Boot', 'React', 'PostgreSQL']} />
         <p className="actions">
           <a className="button" href="https://go.watchanything.app">
             {t.watch.open}
@@ -430,7 +446,7 @@ function Villa({ t, night }: { t: Content; night: boolean }) {
       <div className="about">
         <h2>{t.villa.title}</h2>
         <p>{t.villa.text}</p>
-        <p className="stack">{t.villa.stack}</p>
+        <Stack of={['WebGL', 'Blender', 'JavaScript']} />
         <p className="actions">
           <span className="tag">{t.villa.access}</span>
         </p>
