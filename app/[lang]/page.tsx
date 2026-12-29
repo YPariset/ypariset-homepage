@@ -1,5 +1,5 @@
 import Home from '@/components/home'
-import { content, GITHUB, SITE, type Lang } from '@/lib/content'
+import { AVATAR, content, GITHUB, SITE, type Lang } from '@/lib/content'
 import { getLive } from '@/lib/live'
 import { approxSun, parisNow } from '@/lib/time'
 
@@ -25,7 +25,8 @@ export default async function Page({
     '@type': 'Person',
     name: 'Yoann Pariset',
     url: SITE,
-    image: `${SITE}/yoann.webp`,
+    image: AVATAR,
+    worksFor: { '@type': 'Organization', name: 'CNP Assurances' },
     jobTitle: lang === 'fr' ? 'Développeur full-stack' : 'Full-stack developer',
     sameAs: [GITHUB]
   }

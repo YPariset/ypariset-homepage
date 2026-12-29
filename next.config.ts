@@ -7,6 +7,11 @@ const config: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+        pathname: '/u/73472880'
+      },
+      {
+        protocol: 'https',
         hostname: 'raw.githubusercontent.com',
         pathname: '/PokeAPI/sprites/**'
       }

@@ -4,6 +4,10 @@ export type Lang = (typeof LANGS)[number]
 export const SITE = 'https://www.ypariset.fr'
 export const EMAIL = 'ypariset@proton.me'
 export const GITHUB = 'https://github.com/YPariset'
+/** Toujours l'avatar actuel du compte GitHub. */
+export const AVATAR = 'https://avatars.githubusercontent.com/u/73472880?v=4'
+/** Fichier servi par /cv : le QR code reste valable si cette adresse change. */
+export const CV_SOURCE = 'https://docs.ypariset.fr/CV-PARISET-YOANN.pdf'
 
 const fr = {
   title: 'Yoann Pariset, développeur full-stack',
@@ -18,8 +22,8 @@ const fr = {
   },
   other: 'English',
   hero: {
-    lead: 'Développeur full-stack. Je fabrique des sites, des applis et des petits mondes en 3D.',
-    hint: 'Trois projets habitent cette île. Fais-la tourner, ou choisis-en un.',
+    lead: 'Développeur full-stack chez CNP Assurances. Pour le plaisir, je fabrique des sites, des applis et des petits mondes en 3D.',
+    hint: 'Trois projets perso habitent cette île. Fais-la tourner, ou choisis-en un.',
     island: 'Île en 3D avec un enclos de créatures, un phare et une villa'
   },
   time: {
@@ -84,24 +88,20 @@ const fr = {
   },
   path: {
     title: 'Parcours',
-    photo: 'Yoann, accompagné d’un macaque, au mont Batur',
+    photo: 'Avatar de Yoann, caché derrière son ordinateur',
     intro:
       'Du dépannage réseau au tourisme, puis au code. J’ai appris Swift seul pour construire une appli, et je n’ai plus arrêté. J’aime la musique, les voyages et les jeux vidéo, et ça se voit dans ce que je fabrique.',
     steps: [
       [
-        '2014',
-        'Bac pro Télécoms et réseaux',
-        'Trois ans d’alternance chez Château d’eau, au support informatique.'
+        'Aujourd’hui',
+        'CNP Assurances',
+        'Arrivé en alternance en 2021, en CDI depuis 2024.'
       ],
+      ['2021', 'Sorbonne Université', 'Licence pro Projet web et mobile.'],
       [
-        '2017',
-        'Sydney',
-        'Anglais intensif, et quelques mois de plus parce que c’était bien.'
-      ],
-      [
-        '2018',
-        'TUI',
-        'Formation au voyage d’affaires, transformée en temps plein.'
+        '2020',
+        'Coding Factory',
+        'Diplôme d’analyste développeur d’applications.'
       ],
       [
         '2019',
@@ -109,17 +109,29 @@ const fr = {
         'Swift en autodidacte, puis Web-Planning, une appli de gestion de projets montée avec un ami.'
       ],
       [
-        '2020',
-        'Coding Factory',
-        'Diplôme d’analyste développeur d’applications.'
+        '2018',
+        'TUI',
+        'Formation au voyage d’affaires, transformée en temps plein.'
       ],
       [
-        '2021',
-        'Sorbonne Université',
-        'Licence pro Projet web et mobile, en alternance chez CNP Assurances.'
+        '2017',
+        'Sydney',
+        'Anglais intensif, et quelques mois de plus parce que c’était bien.'
       ],
-      ['2025', 'Pokezoo', 'Suivi de WatchAnything et de la Villa 3D.']
+      [
+        '2014',
+        'Bac pro Télécoms et réseaux',
+        'Trois ans d’alternance chez Château d’eau, au support informatique.'
+      ]
     ]
+  },
+  cv: {
+    title: 'Mon CV',
+    text: 'Passe la souris pour trouver le QR code, puis scanne-le avec ton téléphone.',
+    touch:
+      'Touche le cadre pour faire apparaître le QR code, ou télécharge le PDF.',
+    button: 'Télécharger le PDF',
+    qr: 'Ouvrir le CV en PDF'
   },
   contact: {
     title: 'Un projet, une idée ?',
@@ -148,8 +160,8 @@ const en: Content = {
   },
   other: 'Français',
   hero: {
-    lead: 'Full-stack developer. I make websites, apps and small 3D worlds.',
-    hint: 'Three projects live on this island. Spin it, or pick one.',
+    lead: 'Full-stack developer at CNP Assurances. For fun, I make websites, apps and small 3D worlds.',
+    hint: 'Three side projects live on this island. Spin it, or pick one.',
     island: '3D island with a creature pen, a lighthouse and a villa'
   },
   time: {
@@ -212,24 +224,20 @@ const en: Content = {
   },
   path: {
     title: 'Background',
-    photo: 'Yoann with a macaque at Mount Batur',
+    photo: 'Avatar of Yoann, hiding behind a laptop',
     intro:
       'From network support to tourism, then to code. I taught myself Swift to build an app and never stopped. I love music, travel and video games, and it shows in what I make.',
     steps: [
       [
-        '2014',
-        'Diploma in telecoms and networks',
-        'Three years of apprenticeship at Château d’eau, in IT support.'
+        'Today',
+        'CNP Assurances',
+        'Joined on a work-study contract in 2021, permanent since 2024.'
       ],
+      ['2021', 'Sorbonne University', 'Bachelor’s in web and mobile projects.'],
       [
-        '2017',
-        'Sydney',
-        'Intensive English, and a few extra months because it was good.'
-      ],
-      [
-        '2018',
-        'TUI',
-        'Business travel training that turned into a full-time job.'
+        '2020',
+        'Coding Factory',
+        'Diploma as an application analyst developer.'
       ],
       [
         '2019',
@@ -237,17 +245,28 @@ const en: Content = {
         'Self-taught Swift, then Web-Planning, a project management app started with a friend.'
       ],
       [
-        '2020',
-        'Coding Factory',
-        'Diploma as an application analyst developer.'
+        '2018',
+        'TUI',
+        'Business travel training that turned into a full-time job.'
       ],
       [
-        '2021',
-        'Sorbonne University',
-        'Bachelor’s in web and mobile projects, on a work-study contract at CNP Assurances.'
+        '2017',
+        'Sydney',
+        'Intensive English, and a few extra months because it was good.'
       ],
-      ['2025', 'Pokezoo', 'Followed by WatchAnything and Villa 3D.']
+      [
+        '2014',
+        'Diploma in telecoms and networks',
+        'Three years of apprenticeship at Château d’eau, in IT support.'
+      ]
     ]
+  },
+  cv: {
+    title: 'My resume',
+    text: 'Move the mouse to find the QR code, then scan it with your phone.',
+    touch: 'Tap the frame to reveal the QR code, or download the PDF.',
+    button: 'Download the PDF',
+    qr: 'Open the resume as a PDF'
   },
   contact: {
     title: 'A project, an idea?',

@@ -30,6 +30,7 @@ Une source en panne renvoie `null` : le bloc concerné affiche un message ou dis
 ## Modifier
 
 - Textes FR et EN, parcours, e-mail : `lib/content.ts`
+- CV : `CV_SOURCE` dans `lib/content.ts` ; le QR code pointe vers `/cv` et reste valable
 - Dépôts à masquer : `HIDDEN` dans `lib/live.ts`
 - Décors 3D : `scenes/`
 
