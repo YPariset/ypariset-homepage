@@ -17,6 +17,22 @@ const config: NextConfig = {
       }
     ]
   },
+  async rewrites() {
+    return [{ source: '/cv', destination: '/cv.pdf' }]
+  },
+  async headers() {
+    return ['/cv', '/cv.pdf'].map(source => ({
+      source,
+      headers: [
+        {
+          key: 'Content-Disposition',
+          value: 'inline; filename="CV-Yoann-Pariset.pdf"'
+        },
+        // Le CV se consulte depuis le site, pas depuis les moteurs de recherche.
+        { key: 'X-Robots-Tag', value: 'noindex' }
+      ]
+    }))
+  },
   async redirects() {
     // Un navigateur réglé dans une autre langue que le français arrive en anglais.
     const notFrench = [

@@ -556,17 +556,25 @@ function Path({ t }: { t: Content }) {
         />
         <p>{t.path.intro}</p>
       </div>
-      <ol>
-        {t.path.steps.map(([year, title, text]) => (
-          <li key={title}>
-            <span>{year}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </li>
+      <div className="groups">
+        {t.path.groups.map(group => (
+          <div key={group.name}>
+            <h3>{group.name}</h3>
+            <ol>
+              {group.steps.map(([dates, title, place, text]) => (
+                <li key={title}>
+                  <span>{dates}</span>
+                  <div>
+                    <h4>{title}</h4>
+                    <p className="place">{place}</p>
+                    {text && <p>{text}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         ))}
-      </ol>
+      </div>
     </section>
   )
 }

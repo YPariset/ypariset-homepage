@@ -6,8 +6,6 @@ export const EMAIL = 'ypariset@proton.me'
 export const GITHUB = 'https://github.com/YPariset'
 /** Toujours l'avatar actuel du compte GitHub. */
 export const AVATAR = 'https://avatars.githubusercontent.com/u/73472880?v=4'
-/** Fichier servi par /cv : le QR code reste valable si cette adresse change. */
-export const CV_SOURCE = 'https://docs.ypariset.fr/CV-PARISET-YOANN.pdf'
 
 const fr = {
   title: 'Yoann Pariset, développeur full-stack',
@@ -86,39 +84,73 @@ const fr = {
     title: 'Parcours',
     photo: 'Avatar de Yoann, caché derrière son ordinateur',
     intro:
-      'Du dépannage réseau au tourisme, puis au code. J’ai appris Swift seul pour construire une appli, et je n’ai plus arrêté. J’aime la musique, les voyages et les jeux vidéo, et ça se voit dans ce que je fabrique.',
-    steps: [
-      [
-        'Aujourd’hui',
-        'CNP Assurances',
-        'Arrivé en alternance en 2021, en CDI depuis 2024.'
-      ],
-      ['2021', 'Sorbonne Université', 'Licence pro Projet web et mobile.'],
-      [
-        '2020',
-        'Coding Factory',
-        'Diplôme d’analyste développeur d’applications.'
-      ],
-      [
-        '2019',
-        'Freelance',
-        'Swift en autodidacte, puis Web-Planning, une appli de gestion de projets montée avec un ami.'
-      ],
-      [
-        '2018',
-        'TUI',
-        'Formation au voyage d’affaires, transformée en temps plein.'
-      ],
-      [
-        '2017',
-        'Sydney',
-        'Anglais intensif, et quelques mois de plus parce que c’était bien.'
-      ],
-      [
-        '2014',
-        'Bac pro Télécoms et réseaux',
-        'Trois ans d’alternance chez Château d’eau, au support informatique.'
-      ]
+      'J’ai commencé par le support informatique, passé une année à Sydney, puis appris à coder en autodidacte avant d’en faire mon métier. J’aime la musique, les voyages et les jeux vidéo, et ça se voit dans ce que je fabrique.',
+    groups: [
+      {
+        name: 'Expériences',
+        steps: [
+          [
+            'Depuis 2024',
+            'Concepteur développeur en CDI',
+            'CNP Assurances',
+            ''
+          ],
+          [
+            '2021 – 2024',
+            'Concepteur développeur en alternance',
+            'CNP Assurances',
+            'Java et Spring Boot, migration de Struts vers Spring et Thymeleaf, tests JUnit.'
+          ],
+          [
+            '2021',
+            'Stage de développeur full-stack',
+            'Mila Capital, Paris',
+            'Site web en PHP, MySQL et JavaScript.'
+          ],
+          [
+            '2019 – 2021',
+            'Auto-entrepreneur',
+            'Web-Planning',
+            'Sites web, supports commerciaux et solutions de helpdesk.'
+          ],
+          [
+            '2014 – 2017',
+            'Technicien helpdesk en alternance',
+            'Château d’eau, La Courneuve',
+            'Diagnostic des pannes et assistance, au téléphone et sur place.'
+          ]
+        ]
+      },
+      {
+        name: 'Formations',
+        steps: [
+          [
+            '2022 – 2024',
+            'Mastère Lead Developer Java',
+            'École PMN, Nanterre',
+            'Diplôme obtenu.'
+          ],
+          [
+            '2021 – 2022',
+            'Licence pro Projet web et mobile',
+            'Sorbonne Université, Paris',
+            ''
+          ],
+          [
+            '2020 – 2021',
+            'Analyste développeur d’applications',
+            'ESIEE-IT, Paris',
+            ''
+          ],
+          ['2017 – 2018', 'Anglais intensif', 'ELC, Sydney', ''],
+          [
+            '2014 – 2017',
+            'Bac pro Systèmes électroniques numériques',
+            'UTEC, Marne-la-Vallée',
+            ''
+          ]
+        ]
+      }
     ]
   },
   cv: {
@@ -217,39 +249,68 @@ const en: Content = {
     title: 'Background',
     photo: 'Avatar of Yoann, hiding behind a laptop',
     intro:
-      'From network support to tourism, then to code. I taught myself Swift to build an app and never stopped. I love music, travel and video games, and it shows in what I make.',
-    steps: [
-      [
-        'Today',
-        'CNP Assurances',
-        'Joined on a work-study contract in 2021, permanent since 2024.'
-      ],
-      ['2021', 'Sorbonne University', 'Bachelor’s in web and mobile projects.'],
-      [
-        '2020',
-        'Coding Factory',
-        'Diploma as an application analyst developer.'
-      ],
-      [
-        '2019',
-        'Freelance',
-        'Self-taught Swift, then Web-Planning, a project management app started with a friend.'
-      ],
-      [
-        '2018',
-        'TUI',
-        'Business travel training that turned into a full-time job.'
-      ],
-      [
-        '2017',
-        'Sydney',
-        'Intensive English, and a few extra months because it was good.'
-      ],
-      [
-        '2014',
-        'Diploma in telecoms and networks',
-        'Three years of apprenticeship at Château d’eau, in IT support.'
-      ]
+      'I started out in IT support, spent a year in Sydney, then taught myself to code before making it my job. I love music, travel and video games, and it shows in what I make.',
+    groups: [
+      {
+        name: 'Experience',
+        steps: [
+          ['Since 2024', 'Software developer, permanent', 'CNP Assurances', ''],
+          [
+            '2021 – 2024',
+            'Software developer, apprentice',
+            'CNP Assurances',
+            'Java and Spring Boot, migration from Struts to Spring and Thymeleaf, JUnit tests.'
+          ],
+          [
+            '2021',
+            'Full-stack developer, intern',
+            'Mila Capital, Paris',
+            'Website in PHP, MySQL and JavaScript.'
+          ],
+          [
+            '2019 – 2021',
+            'Self-employed',
+            'Web-Planning',
+            'Websites, sales material and helpdesk solutions.'
+          ],
+          [
+            '2014 – 2017',
+            'Helpdesk technician, apprentice',
+            'Château d’eau, La Courneuve',
+            'Troubleshooting and user support, by phone and on site.'
+          ]
+        ]
+      },
+      {
+        name: 'Education',
+        steps: [
+          [
+            '2022 – 2024',
+            'Master’s level degree, Lead Java Developer',
+            'École PMN, Nanterre',
+            'Graduated.'
+          ],
+          [
+            '2021 – 2022',
+            'Bachelor’s in web and mobile projects',
+            'Sorbonne University, Paris',
+            ''
+          ],
+          [
+            '2020 – 2021',
+            'Application analyst developer',
+            'ESIEE-IT, Paris',
+            ''
+          ],
+          ['2017 – 2018', 'Intensive English', 'ELC, Sydney', ''],
+          [
+            '2014 – 2017',
+            'Vocational diploma in digital electronic systems',
+            'UTEC, Marne-la-Vallée',
+            ''
+          ]
+        ]
+      }
     ]
   },
   cv: {
