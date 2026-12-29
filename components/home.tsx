@@ -567,7 +567,7 @@ function Path({ t }: { t: Content }) {
                   <div>
                     <h4>{title}</h4>
                     <p className="place">{place}</p>
-                    {text && <p>{text}</p>}
+                    <p>{text}</p>
                   </div>
                 </li>
               ))}

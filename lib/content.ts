@@ -84,7 +84,7 @@ const fr = {
     title: 'Parcours',
     photo: 'Avatar de Yoann, caché derrière son ordinateur',
     intro:
-      'J’ai commencé par le support informatique, passé une année à Sydney, puis appris à coder en autodidacte avant d’en faire mon métier. J’aime la musique, les voyages et les jeux vidéo, et ça se voit dans ce que je fabrique.',
+      'Du dépannage informatique au tourisme, puis au code, avec un détour par Sydney. J’aime la musique, les voyages et les jeux vidéo, et ça se voit dans ce que je fabrique.',
     groups: [
       {
         name: 'Expériences',
@@ -93,31 +93,31 @@ const fr = {
             'Depuis 2024',
             'Concepteur développeur en CDI',
             'CNP Assurances',
-            ''
+            'Venu pour une alternance, resté pour de bon.'
           ],
           [
             '2021 – 2024',
             'Concepteur développeur en alternance',
             'CNP Assurances',
-            'Java et Spring Boot, migration de Struts vers Spring et Thymeleaf, tests JUnit.'
-          ],
-          [
-            '2021',
-            'Stage de développeur full-stack',
-            'Mila Capital, Paris',
-            'Site web en PHP, MySQL et JavaScript.'
+            'Du Java, du Spring Boot, et du vieux Struts à emmener en douceur vers la retraite.'
           ],
           [
             '2019 – 2021',
             'Auto-entrepreneur',
             'Web-Planning',
-            'Sites web, supports commerciaux et solutions de helpdesk.'
+            'Une appli de gestion de projets montée avec un ami. J’ai appris Swift tout seul pour elle, et je n’ai plus arrêté de coder.'
+          ],
+          [
+            '2018 – 2019',
+            'Voyage d’affaires et tourisme',
+            'TUI',
+            'Une alternance transformée en temps plein, juste assez pour comprendre que ma voie était ailleurs.'
           ],
           [
             '2014 – 2017',
             'Technicien helpdesk en alternance',
             'Château d’eau, La Courneuve',
-            'Diagnostic des pannes et assistance, au téléphone et sur place.'
+            'Trois ans à dépanner les ordinateurs des autres, au téléphone ou sur place.'
           ]
         ]
       },
@@ -128,26 +128,31 @@ const fr = {
             '2022 – 2024',
             'Mastère Lead Developer Java',
             'École PMN, Nanterre',
-            'Diplôme obtenu.'
+            'Diplôme en poche, et beaucoup de Java dans les veines.'
           ],
           [
             '2021 – 2022',
             'Licence pro Projet web et mobile',
             'Sorbonne Université, Paris',
-            ''
+            'Du design au serveur, en passant par le mobile : un peu de tout, et ça m’allait très bien.'
           ],
           [
             '2020 – 2021',
             'Analyste développeur d’applications',
             'ESIEE-IT, Paris',
-            ''
+            'Le code devient sérieux : des sprints, une équipe et un Product Owner à convaincre.'
           ],
-          ['2017 – 2018', 'Anglais intensif', 'ELC, Sydney', ''],
+          [
+            '2017 – 2018',
+            'Anglais intensif',
+            'ELC, Sydney',
+            'Parti pour six mois, resté quatre de plus parce que c’était bien.'
+          ],
           [
             '2014 – 2017',
             'Bac pro Systèmes électroniques numériques',
             'UTEC, Marne-la-Vallée',
-            ''
+            'Des câbles, des réseaux et des alarmes. Tout a commencé là.'
           ]
         ]
       }
@@ -249,35 +254,40 @@ const en: Content = {
     title: 'Background',
     photo: 'Avatar of Yoann, hiding behind a laptop',
     intro:
-      'I started out in IT support, spent a year in Sydney, then taught myself to code before making it my job. I love music, travel and video games, and it shows in what I make.',
+      'From IT support to tourism, then to code, with a detour through Sydney. I love music, travel and video games, and it shows in what I make.',
     groups: [
       {
         name: 'Experience',
         steps: [
-          ['Since 2024', 'Software developer, permanent', 'CNP Assurances', ''],
+          [
+            'Since 2024',
+            'Software developer, permanent',
+            'CNP Assurances',
+            'Came for an apprenticeship, stayed for good.'
+          ],
           [
             '2021 – 2024',
             'Software developer, apprentice',
             'CNP Assurances',
-            'Java and Spring Boot, migration from Struts to Spring and Thymeleaf, JUnit tests.'
-          ],
-          [
-            '2021',
-            'Full-stack developer, intern',
-            'Mila Capital, Paris',
-            'Website in PHP, MySQL and JavaScript.'
+            'Java, Spring Boot, and some old Struts to walk gently into retirement.'
           ],
           [
             '2019 – 2021',
             'Self-employed',
             'Web-Planning',
-            'Websites, sales material and helpdesk solutions.'
+            'A project management app started with a friend. I taught myself Swift for it and never stopped coding.'
+          ],
+          [
+            '2018 – 2019',
+            'Business travel and tourism',
+            'TUI',
+            'An apprenticeship that turned into a full-time job, just long enough to learn my path was elsewhere.'
           ],
           [
             '2014 – 2017',
             'Helpdesk technician, apprentice',
             'Château d’eau, La Courneuve',
-            'Troubleshooting and user support, by phone and on site.'
+            'Three years fixing other people’s computers, by phone or on site.'
           ]
         ]
       },
@@ -288,26 +298,31 @@ const en: Content = {
             '2022 – 2024',
             'Master’s level degree, Lead Java Developer',
             'École PMN, Nanterre',
-            'Graduated.'
+            'Degree in hand, and plenty of Java in my veins.'
           ],
           [
             '2021 – 2022',
             'Bachelor’s in web and mobile projects',
             'Sorbonne University, Paris',
-            ''
+            'From design to servers by way of mobile: a bit of everything, which suited me fine.'
           ],
           [
             '2020 – 2021',
             'Application analyst developer',
             'ESIEE-IT, Paris',
-            ''
+            'Code gets serious: sprints, a team, and a Product Owner to win over.'
           ],
-          ['2017 – 2018', 'Intensive English', 'ELC, Sydney', ''],
+          [
+            '2017 – 2018',
+            'Intensive English',
+            'ELC, Sydney',
+            'Went for six months, stayed four more because it was good.'
+          ],
           [
             '2014 – 2017',
             'Vocational diploma in digital electronic systems',
             'UTEC, Marne-la-Vallée',
-            ''
+            'Cables, networks and alarms. It all started there.'
           ]
         ]
       }
