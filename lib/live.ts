@@ -124,6 +124,7 @@ async function repos(): Promise<Repo[]> {
     'https://api.github.com/users/ypariset/repos?per_page=100&sort=pushed',
     HOUR
   )
+  const yearAgo = Date.now() - 365 * 864e5
   return list
     .filter(
       (r: {
@@ -131,11 +132,13 @@ async function repos(): Promise<Repo[]> {
         archived: boolean
         disabled: boolean
         name: string
+        pushed_at: string
       }) =>
         !r.fork &&
         !r.archived &&
         !r.disabled &&
-        !HIDDEN.has(r.name.toLowerCase())
+        !HIDDEN.has(r.name.toLowerCase()) &&
+        Date.parse(r.pushed_at) > yearAgo
     )
     .slice(0, 6)
     .map((r: Record<string, string | null>) => ({

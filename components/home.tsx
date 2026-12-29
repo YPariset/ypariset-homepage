@@ -477,11 +477,10 @@ function Activity({ t, lang, live }: WithLive) {
       {c && (
         <div className="year">
           <p>
-            <strong>{c.total.toLocaleString(lang)}</strong> {t.activity.total},{' '}
-            {c.days.filter(d => d.level).length} {t.activity.days}
+            <strong>{c.total.toLocaleString(lang)}</strong> {t.activity.total}
           </p>
           <div className="calendar" role="img" aria-label={t.activity.calendar}>
-            {c.days.map((d, i) => (
+            {c.days.slice(-140).map((d, i) => (
               <i
                 key={d.date}
                 data-level={d.level}
@@ -492,7 +491,7 @@ function Activity({ t, lang, live }: WithLive) {
           </div>
         </div>
       )}
-      {live.repos && (
+      {live.repos && live.repos.length > 0 && (
         <div className="repos">
           <h3>{t.activity.repos}</h3>
           <ul>

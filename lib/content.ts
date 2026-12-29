@@ -76,9 +76,9 @@ const fr = {
   activity: {
     title: 'Activité',
     total: 'contributions sur GitHub en un an',
-    days: 'jours actifs',
-    calendar: 'Calendrier des contributions GitHub des douze derniers mois',
-    repos: 'Dépôts publics, du plus récent au plus ancien',
+    calendar:
+      'Calendrier des contributions GitHub des vingt dernières semaines',
+    repos: 'Dépôts publics actifs cette année',
     missing: 'GitHub ne répond pas pour l’instant.',
     profile: 'Voir le profil GitHub'
   },
@@ -205,9 +205,8 @@ const en: Content = {
   activity: {
     title: 'Activity',
     total: 'GitHub contributions in a year',
-    days: 'active days',
-    calendar: 'GitHub contribution calendar for the last twelve months',
-    repos: 'Public repositories, newest first',
+    calendar: 'GitHub contribution calendar for the last twenty weeks',
+    repos: 'Public repositories active this year',
     missing: 'GitHub is not answering right now.',
     profile: 'See the GitHub profile'
   },
