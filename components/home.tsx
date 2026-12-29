@@ -1,0 +1,545 @@
+'use client'
+
+import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import {
+  EMAIL,
+  GITHUB,
+  typeName,
+  weatherName,
+  type Content,
+  type Lang
+} from '@/lib/content'
+import type { Live } from '@/lib/live'
+import { approxSun, clock, parisNow, phaseOf } from '@/lib/time'
+import type { createIsland, Spot } from '@/scenes/island'
+import type { createRoom } from '@/scenes/room'
+
+type Text = { t: Content; lang: Lang }
+type WithLive = Text & { live: Live }
+
+const reducedMotion = () =>
+  matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Données serveur au premier affichage, puis rafraîchies tant que l'onglet est visible. */
+function useLive(initial: Live) {
+  const [live, setLive] = useState(initial)
+  useEffect(() => {
+    let last = 0
+    const load = async () => {
+      if (document.hidden || Date.now() - last < 60_000) return
+      last = Date.now()
+      try {
+        const res = await fetch('/api/live')
+        if (res.ok) setLive(await res.json())
+      } catch {
+        // Hors ligne : on garde les dernières données connues.
+      }
+    }
+    load()
+    const id = setInterval(load, 300_000)
+    document.addEventListener('visibilitychange', load)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', load)
+    }
+  }, [])
+  return live
+}
+
+/** Heure de Paris, ou `null` avant l'hydratation. */
+function useParis() {
+  const [now, setNow] = useState<ReturnType<typeof parisNow> | null>(null)
+  useEffect(() => {
+    const tick = () => setNow(parisNow())
+    tick()
+    const id = setInterval(tick, 10_000)
+    return () => clearInterval(id)
+  }, [])
+  return now
+}
+
+export default function Home({ lang, t, initial }: Text & { initial: Live }) {
+  const live = useLive(initial)
+  const paris = useParis()
+  const [preview, setPreview] = useState<number | null>(null)
+
+  const hour = preview ?? paris?.hour ?? null
+  const { sunrise, sunset } =
+    live.weather ?? approxSun(paris?.day ?? live.generatedAt.slice(0, 10))
+  const phase = hour === null ? null : phaseOf(hour, sunrise, sunset)
+
+  useEffect(() => {
+    if (phase) document.documentElement.dataset.phase = phase
+  }, [phase])
+
+  return (
+    <>
+      <a className="skip" href="#projets">
+        {t.skip}
+      </a>
+      <header className="top">
+        <a className="name" href="#haut">
+          Yoann Pariset
+        </a>
+        <nav>
+          <a href="#projets">{t.nav.projects}</a>
+          <a href="#activite">{t.nav.activity}</a>
+          <a href="#parcours">{t.nav.path}</a>
+          <a href="#contact">{t.nav.contact}</a>
+        </nav>
+        <a
+          className="lang"
+          href={lang === 'fr' ? '/en' : '/fr'}
+          hrefLang={lang === 'fr' ? 'en' : 'fr'}
+        >
+          {t.other}
+        </a>
+      </header>
+
+      <main id="haut">
+        <section className="hero">
+          <div className="stars" aria-hidden="true" />
+          <div className="intro">
+            <h1>
+              Yoann <br />
+              Pariset
+            </h1>
+            <p className="lead">{t.hero.lead}</p>
+            <p className="hint">{t.hero.hint}</p>
+          </div>
+          <Island
+            t={t}
+            hour={hour}
+            sunrise={sunrise}
+            sunset={sunset}
+            code={live.weather?.code ?? 1}
+          />
+          <div className="dial">
+            <p>
+              {preview === null ? t.time.live : t.time.preview}{' '}
+              <strong>{hour === null ? '--:--' : clock(hour)}</strong>
+              <span className="weather">
+                {live.weather
+                  ? `${Math.round(live.weather.temp)} °C, ${weatherName(live.weather.code, lang)}`
+                  : t.time.noWeather}
+              </span>
+            </p>
+            <input
+              type="range"
+              min={0}
+              max={1435}
+              step={5}
+              value={Math.round((hour ?? 12) * 60)}
+              onChange={e => setPreview(Number(e.target.value) / 60)}
+              aria-label={t.time.slider}
+              aria-valuetext={clock(hour ?? 12)}
+            />
+            <button
+              type="button"
+              disabled={preview === null}
+              onClick={() => setPreview(null)}
+            >
+              {t.time.back}
+            </button>
+          </div>
+        </section>
+
+        <div id="projets">
+          <Pokezoo t={t} lang={lang} live={live} />
+          <Watch t={t} live={live} />
+          <Villa t={t} night={phase === 'night' || phase === 'dusk'} />
+        </div>
+        <Activity t={t} lang={lang} live={live} />
+        <Path t={t} />
+
+        <section className="contact" id="contact">
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.text}</p>
+          <a className="mail" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          {t.footer.updated} <Refreshed at={live.generatedAt} />
+        </p>
+        <p>{t.footer.sources}</p>
+      </footer>
+    </>
+  )
+}
+
+function Refreshed({ at }: { at: string }) {
+  return <time dateTime={at}>{clock(parisNow(new Date(at)).hour)}</time>
+}
+
+function Island({
+  t,
+  hour,
+  sunrise,
+  sunset,
+  code
+}: {
+  t: Content
+  hour: number | null
+  sunrise: number
+  sunset: number
+  code: number
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const labels = useRef<Partial<Record<Spot, HTMLAnchorElement | null>>>({})
+  const [scene, setScene] = useState<ReturnType<typeof createIsland> | null>(
+    null
+  )
+
+  useEffect(() => {
+    let gone = false
+    let made: ReturnType<typeof createIsland> | undefined
+    import('@/scenes/island')
+      .then(({ createIsland }) => {
+        if (gone || !canvas.current) return
+        made = createIsland(canvas.current, reducedMotion(), positions => {
+          for (const [key, p] of Object.entries(positions)) {
+            const el = labels.current[key as Spot]
+            if (!el) continue
+            el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -100%)`
+            el.dataset.behind = String(p.behind)
+          }
+        })
+        setScene(made)
+      })
+      // Sans WebGL, la page reste complète : seuls l'île et ses étiquettes manquent.
+      .catch(error => console.warn('island', error))
+    return () => {
+      gone = true
+      made?.dispose()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (scene && hour !== null) scene.setTime(hour, sunrise, sunset)
+  }, [scene, hour, sunrise, sunset])
+  useEffect(() => scene?.setWeather(code), [scene, code])
+
+  const spots: [Spot, string][] = [
+    ['watchanything', t.watch.title],
+    ['pokezoo', t.pokezoo.title],
+    ['villa', t.villa.title]
+  ]
+  return (
+    <div className="island" data-ready={scene !== null}>
+      <canvas ref={canvas} role="img" aria-label={t.hero.island} />
+      {spots.map(([id, name]) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          ref={el => {
+            labels.current[id] = el
+          }}
+        >
+          {name}
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function Status({ t, online }: { t: Content; online: boolean }) {
+  return (
+    <span className="status" data-online={online}>
+      {online ? t.online : t.offline}
+    </span>
+  )
+}
+
+function Pokezoo({ t, lang, live }: WithLive) {
+  const p = live.pokemon
+  const name = p?.[lang]
+  return (
+    <section className="project zoo" id="pokezoo">
+      <div className="about">
+        <h2>{t.pokezoo.title}</h2>
+        <p>{t.pokezoo.text}</p>
+        <p className="stack">{t.pokezoo.stack}</p>
+        <p className="actions">
+          <a className="button" href="https://pokezoo.fr">
+            {t.pokezoo.open}
+          </a>
+          <Status t={t} online={live.online.pokezoo} />
+        </p>
+      </div>
+      <div className="demo today">
+        {p && name ? (
+          <>
+            <span className="number" aria-hidden="true">
+              {String(p.id).padStart(4, '0')}
+            </span>
+            <Image
+              src={p.sprite}
+              alt={name}
+              width={475}
+              height={475}
+              sizes="(max-width: 800px) 70vw, 380px"
+            />
+            <div className="plate">
+              <p>{t.pokezoo.today}</p>
+              <h3>{name}</h3>
+              <ul className="types">
+                {p.types.map(type => (
+                  <li key={type} data-type={type}>
+                    {typeName(type, lang)}
+                  </li>
+                ))}
+              </ul>
+              <a href={`https://pokezoo.fr/dex/${p.id}`}>
+                {t.pokezoo.see} {name}
+              </a>
+            </div>
+          </>
+        ) : (
+          <p className="missing">{t.pokezoo.missing}</p>
+        )}
+        <dl>
+          {p && (
+            <div>
+              <dt>{t.pokezoo.species}</dt>
+              <dd>{p.species.toLocaleString(lang)}</dd>
+            </div>
+          )}
+          {live.tcgSets && (
+            <div>
+              <dt>{t.pokezoo.sets}</dt>
+              <dd>{live.tcgSets}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+function Watch({ t, live }: { t: Content; live: Live }) {
+  const temp = live.weather?.temp
+  const [limit, setLimit] = useState<number | null>(null)
+  const value = limit ?? Math.floor(temp ?? 0) - 3
+  const met = temp !== undefined && temp < value
+  return (
+    <section className="project watch" id="watchanything">
+      <div className="demo engine" data-met={met}>
+        {temp === undefined ? (
+          <p className="missing">{t.watch.missing}</p>
+        ) : (
+          <>
+            <h3>{t.watch.demo}</h3>
+            <label>
+              <span>
+                {t.watch.when} <output>{value} °C</output>
+              </span>
+              <input
+                type="range"
+                min={Math.floor(temp) - 10}
+                max={Math.ceil(temp) + 10}
+                value={value}
+                onChange={e => setLimit(Number(e.target.value))}
+              />
+            </label>
+            <p className="reading">
+              {t.watch.now}{' '}
+              <strong>
+                {temp.toLocaleString(t.other === 'English' ? 'fr' : 'en')} °C
+              </strong>
+            </p>
+            <p className="verdict" role="status">
+              <strong>{met ? t.watch.yes : t.watch.no}</strong>
+              {met ? t.watch.fired : t.watch.waiting}
+            </p>
+            <p className="note">{t.watch.note}</p>
+          </>
+        )}
+      </div>
+      <div className="about">
+        <h2>{t.watch.title}</h2>
+        <p>{t.watch.text}</p>
+        <p className="stack">{t.watch.stack}</p>
+        <p className="actions">
+          <a className="button" href="https://go.watchanything.app">
+            {t.watch.open}
+          </a>
+          <Status t={t} online={live.online.watchanything} />
+          <span className="tag">{t.watch.alpha}</span>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+const WALLS = ['#2f6f6a', '#c4694a', '#2c3e6b', '#d9a13b']
+
+function Villa({ t, night }: { t: Content; night: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [room, setRoom] = useState<ReturnType<typeof createRoom> | null>(null)
+  const [wall, setWall] = useState(0)
+  const [layout, setLayout] = useState(0)
+
+  useEffect(() => {
+    let gone = false
+    let made: ReturnType<typeof createRoom> | undefined
+    // La pièce ne se charge qu'à l'approche de la section.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        import('@/scenes/room')
+          .then(({ createRoom }) => {
+            if (gone || !canvas.current) return
+            made = createRoom(canvas.current, reducedMotion())
+            setRoom(made)
+          })
+          .catch(error => console.warn('room', error))
+      },
+      { rootMargin: '600px' }
+    )
+    if (canvas.current) near.observe(canvas.current)
+    return () => {
+      gone = true
+      near.disconnect()
+      made?.dispose()
+    }
+  }, [])
+  useEffect(() => room?.setNight(night), [room, night])
+  useEffect(() => room?.setWall(WALLS[wall]), [room, wall])
+  useEffect(() => room?.setLayout(layout), [room, layout])
+
+  return (
+    <section className="project villa" id="villa">
+      <div className="about">
+        <h2>{t.villa.title}</h2>
+        <p>{t.villa.text}</p>
+        <p className="stack">{t.villa.stack}</p>
+        <p className="actions">
+          <span className="tag">{t.villa.access}</span>
+        </p>
+      </div>
+      <div className="room">
+        <canvas ref={canvas} role="img" aria-label={t.villa.canvas} />
+        <div className="tools">
+          <fieldset className="swatches">
+            <legend>{t.villa.wall}</legend>
+            {WALLS.map((color, i) => (
+              <label key={color} title={t.villa.colors[i]}>
+                <input
+                  type="radio"
+                  name="wall"
+                  checked={wall === i}
+                  onChange={() => setWall(i)}
+                  aria-label={t.villa.colors[i]}
+                />
+                <span style={{ background: color }} />
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="choices">
+            <legend>{t.villa.layout}</legend>
+            {t.villa.layouts.map((name, i) => (
+              <label key={name}>
+                <input
+                  type="radio"
+                  name="layout"
+                  checked={layout === i}
+                  onChange={() => setLayout(i)}
+                />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <p className="note">{t.villa.privacy}</p>
+      </div>
+    </section>
+  )
+}
+
+function Activity({ t, lang, live }: WithLive) {
+  const c = live.contributions
+  const date = new Intl.DateTimeFormat(lang, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Paris'
+  })
+  const weekday = (day: string) => new Date(day).getUTCDay()
+  return (
+    <section className="activity" id="activite">
+      <h2>{t.activity.title}</h2>
+      {!c && !live.repos && <p className="missing">{t.activity.missing}</p>}
+      {c && (
+        <div className="year">
+          <p>
+            <strong>{c.total.toLocaleString(lang)}</strong> {t.activity.total},{' '}
+            {c.days.filter(d => d.level).length} {t.activity.days}
+          </p>
+          <div className="calendar" role="img" aria-label={t.activity.calendar}>
+            {c.days.map((d, i) => (
+              <i
+                key={d.date}
+                data-level={d.level}
+                title={d.date}
+                style={i ? undefined : { gridRowStart: weekday(d.date) + 1 }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      {live.repos && (
+        <div className="repos">
+          <h3>{t.activity.repos}</h3>
+          <ul>
+            {live.repos.map(r => (
+              <li key={r.name}>
+                <a href={r.url}>{r.name}</a>
+                <span>{r.language}</span>
+                <time dateTime={r.pushedAt}>
+                  {date.format(new Date(r.pushedAt))}
+                </time>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p>
+        <a href={GITHUB}>{t.activity.profile}</a>
+      </p>
+    </section>
+  )
+}
+
+function Path({ t }: { t: Content }) {
+  return (
+    <section className="path" id="parcours">
+      <div className="me">
+        <h2>{t.path.title}</h2>
+        <Image
+          src="/yoann.webp"
+          alt={t.path.photo}
+          width={640}
+          height={640}
+          sizes="(max-width: 800px) 60vw, 320px"
+        />
+        <p>{t.path.intro}</p>
+      </div>
+      <ol>
+        {t.path.steps.map(([year, title, text]) => (
+          <li key={year}>
+            <span>{year}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
