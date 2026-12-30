@@ -393,11 +393,10 @@ function Watch({ t, lang, live }: WithLive) {
         <p>{t.watch.text}</p>
         <Stack of={['Java', 'Spring Boot', 'React', 'PostgreSQL']} />
         <p className="actions">
-          <a className="button" href="https://go.watchanything.app">
+          <a className="button" href="https://watchanything.app/en">
             {t.watch.open}
           </a>
           <Status t={t} online={live.online.watchanything} />
-          <span className="tag">{t.watch.alpha}</span>
         </p>
       </div>
     </section>

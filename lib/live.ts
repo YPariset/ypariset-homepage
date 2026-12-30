@@ -163,7 +163,7 @@ export async function getLive(): Promise<Live> {
     safe('pokemon', pokemon),
     safe('tcg', tcgSets),
     isOnline('https://pokezoo.fr/dex', 'HEAD'),
-    isOnline('https://go.watchanything.app/health', 'GET'),
+    isOnline('https://watchanything.app/en', 'HEAD'),
     safe('repos', repos),
     safe('contributions', contributions)
   ])
