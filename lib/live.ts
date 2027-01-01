@@ -106,7 +106,7 @@ async function pokemon() {
 }
 
 async function tcgSets() {
-  const sets = await json('https://api.tcgdex.net/v2/fr/sets', 24 * HOUR)
+  const sets = await json('https://pokezoo.fr/api/tcg/sets', 24 * HOUR)
   if (!Array.isArray(sets) || !sets.length) throw new Error('unexpected answer')
   return sets.length
 }

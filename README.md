@@ -21,7 +21,7 @@ Tout passe par `lib/live.ts`. La page et `/api/live` se régénèrent au plus to
 | --------------------------------- | ------------------ | ------ |
 | Température, météo, soleil        | Open-Meteo         | 10 min |
 | Pokémon du jour, nombre d'espèces | PokéAPI            | 24 h   |
-| Nombre de sets de cartes          | TCGdex             | 24 h   |
+| Nombre de sets de cartes          | Pokezoo            | 24 h   |
 | Pokezoo et WatchAnything en ligne | requête directe    | 5 min  |
 | Dépôts publics, contributions     | GitHub, sans jeton | 1 h    |
 

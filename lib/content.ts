@@ -35,10 +35,10 @@ const fr = {
   offline: 'Injoignable pour l’instant',
   pokezoo: {
     title: 'Pokezoo',
-    text: 'Un Pokédex que l’on range comme un zoo : par type, génération, couleur ou stade d’évolution. La recherche s’ouvre au clavier en quatre langues, et tous les sets du jeu de cartes sont à feuilleter.',
+    text: 'Un Pokédex à ranger comme un zoo, et un classeur pour ta collection de cartes. Tu coches celles que tu as, tu suis leur valeur au fil du temps et tu échanges tes doubles entre amis. Le tout s’installe sur ton téléphone.',
     today: 'Le Pokémon du jour',
     species: 'espèces au Pokédex',
-    sets: 'sets de cartes',
+    sets: 'extensions de cartes',
     open: 'Ouvrir Pokezoo',
     see: 'Voir la fiche de',
     missing:
@@ -205,7 +205,7 @@ const en: Content = {
   offline: 'Unreachable right now',
   pokezoo: {
     title: 'Pokezoo',
-    text: 'A Pokédex you arrange like a zoo: by type, generation, colour or evolution stage. Search opens from the keyboard in four languages, and every trading card set is there to browse.',
+    text: 'A Pokédex you arrange like a zoo, and a binder for your card collection. Tick the cards you own, follow their value over time and trade your doubles with friends. It all installs on your phone.',
     today: 'Pokémon of the day',
     species: 'species in the Pokédex',
     sets: 'card sets',
